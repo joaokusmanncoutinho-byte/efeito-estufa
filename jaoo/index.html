@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto: Efeito Estufa</title>
+    <style>
+        /* Estilos da Página */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f8f1;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #2e7d32;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #2e7d32;
+            border-bottom: 2px solid #a5d6a7;
+            padding-bottom: 0.5rem;
+        }
+        
+        /* Estilos dos Botões */
+        .feedback-section {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background-color: #e8f5e9;
+            border-radius: 8px;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        button {
+            font-size: 1.2rem;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        .btn-like {
+            background-color: #4caf50;
+            color: white;
+        }
+        .btn-like:hover {
+            background-color: #43a047;
+        }
+        .btn-dislike {
+            background-color: #ef5350;
+            color: white;
+        }
+        .btn-dislike:hover {
+            background-color: #e53935;
+        }
+        .count {
+            font-weight: bold;
+            background-color: rgba(255, 255, 255, 0.3);
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Entendendo o Efeito Estufa</h1>
+        <p>Explorações, Protótipos e Descobertas do Nosso Projeto</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="card">
+            <h2>O que é o Efeito Estufa?</h2>
+            <p>O efeito estufa é um fenômeno natural essencial para a vida na Terra. Ele ocorre quando gases na atmosfera retêm parte do calor do sol, mantendo o planeta aquecido. No entanto, atividades humanas (como a queima de combustíveis fósseis e o desmatamento) estão aumentando a quantidade desses gases, causando o aquecimento global.</p>
+        </div>
+
+        <div class="card">
+            <h2>🛠️ Aprendizados dos Protótipos</h2>
+            <p>Durante a criação dos nossos modelos experimentais, tivemos várias lições importantes:</p>
+            <ul>
+                <li><strong>A importância da vedação:</strong> Percebemos no nosso protótipo de garrafa PET que, quando o ambiente está perfeitamente selado, a temperatura sobe muito mais rápido, simulando o acúmulo extremo de gases.</li>
+                <li><strong>O papel das cores:</strong> Ao usarmos bases de cores diferentes dentro das estufas, aprendemos que superfícies escuras absorvem mais calor, enquanto superfícies claras refletem a luz.</li>
+                <li><strong>Limitações de escala:</strong> Um protótipo pequeno aquece e esfria rapidamente. Na Terra, os oceanos atuam como gigantescos reguladores térmicos, tornando as mudanças climáticas mais complexas e duradouras do que no nosso experimento.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🔍 Descobertas do Processo</h2>
+            <p>Ao longo da pesquisa e construção do projeto, descobrimos fatos muito interessantes:</p>
+            <ul>
+                <li><strong>Gases invisíveis, impacto gigante:</strong> Descobrimos que o Metano (CH4), embora menos abundante que o Dióxido de Carbono (CO2), tem um poder de aquecimento dezenas de vezes maior a curto prazo.</li>
+                <li><strong>Ciclo de Feedback:</strong> Aprendemos sobre o efeito dominó. Por exemplo, o calor derrete o gelo polar, que é branco e reflete o sol. Sem o gelo, o oceano escuro absorve mais calor, aquecendo ainda mais o planeta.</li>
+                <li><strong>Soluções locais:</strong> Constatamos que pequenas atitudes, como plantar árvores ao redor da escola ou reduzir o desperdício, têm impacto real e servem de modelo para grandes mudanças.</li>
+            </ul>
+        </div>
+
+        <div class="feedback-section">
+            <h3>O que achou do nosso projeto?</h3>
+            <p>Deixe sua avaliação abaixo!</p>
+            
+            <div class="btn-group">
+                <button class="btn-like" onclick="addLike()">
+                    👍 Gostei <span class="count" id="like-count">0</span>
+                </button>
+                
+                <button class="btn-dislike" onclick="addDislike()">
+                    👎 Não Gostei <span class="count" id="dislike-count">0</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Variáveis para guardar os votos
+        let likes = 0;
+        let dislikes = 0;
+
+        // Função para adicionar Like
+        function addLike() {
+            likes++;
+            document.getElementById('like-count').textContent = likes;
+        }
+
+        // Função para adicionar Dislike
+        function addDislike() {
+            dislikes++;
+            document.getElementById('dislike-count').textContent = dislikes;
+        }
+    </script>
+
+</body>
+</html>
